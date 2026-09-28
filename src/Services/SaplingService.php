@@ -3,7 +3,6 @@
 namespace hexa_package_sapling\Services;
 
 use hexa_core\AI\Contracts\AiTransactionRecorder;
-use hexa_core\Models\Setting;
 use hexa_core\Security\Http\OutboundHttpException;
 use hexa_core\Security\Http\OutboundHttpResponse;
 use hexa_core\Security\Http\SafeOutboundHttpClient;
@@ -28,8 +27,7 @@ class SaplingService
 
     private function getApiKey(): ?string
     {
-        return $this->credentials->get('sapling', 'api_key')
-            ?: Setting::getValue('sapling_api_key');
+        return $this->credentials->get('sapling', 'api_key');
     }
 
     /** @return array{success: bool, message: string} */

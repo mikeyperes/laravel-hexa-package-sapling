@@ -2,7 +2,6 @@
 
 namespace hexa_package_sapling\Http\Controllers;
 
-use hexa_core\Models\Setting;
 use hexa_core\Services\CredentialService;
 use hexa_package_sapling\Services\SaplingService;
 use Illuminate\Http\JsonResponse;
@@ -24,8 +23,7 @@ class SaplingController extends Controller
      */
     public function raw()
     {
-        $apiKey = $this->credentials->get('sapling', 'api_key')
-            ?: Setting::getValue('sapling_api_key', '');
+        $apiKey = ($this->credentials->get('sapling', 'api_key') ?? '');
         $maskedKey = $apiKey ? str_repeat('*', max(0, strlen($apiKey) - 4)).substr($apiKey, -4) : '';
 
         return view('sapling::raw.index', [

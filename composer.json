@@ -2,7 +2,7 @@
     "name": "hexawebsystems/laravel-hexa-package-sapling",
     "description": "Sapling AI — content detection and grammar checking API for AI-generated text analysis and proofreading.",
     "type": "library",
-    "version": "2.0.7",
+    "version": "2.0.8",
     "license": "proprietary",
     "require": {
         "php": "^8.2",
